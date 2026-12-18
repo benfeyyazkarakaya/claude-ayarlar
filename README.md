@@ -13,27 +13,29 @@ Bir **eklenti pazarı** (plugin marketplace) olarak çalışır; her proje ihtiy
 
 ```bash
 git clone https://github.com/benfeyyazkarakaya/claude-ayarlar ~/claude-ayarlar
-~/claude-ayarlar/scripts/projeye-kur.sh ~/projem cekirdek            # yalnızca çekirdek
-~/claude-ayarlar/scripts/projeye-kur.sh ~/projem cekirdek icerik medya --antigravity --claude-md
+~/claude-ayarlar/scripts/projeye-kur.sh ~/projem cekirdek                       # yalnızca çekirdek
+~/claude-ayarlar/scripts/projeye-kur.sh ~/projem cekirdek icerik medya --claude-md
 ```
 
-Betik projenin `.claude/settings.json` dosyasına şunu ekler (elle de yazılabilir):
+Varsayılan mod (**kopya**) her yerde çalışır — Claude bulut oturumu, yerel Claude Code, Antigravity:
+- skill'ler projenin `.agents/skills/` klasörüne kopyalanır (Antigravity okur) ve `.claude/skills/`
+  içine sembolik bağlanır (Claude Code okur),
+- alt ajanlar `.claude/agents/` altına kopyalanır, hook'lar `.claude/settings.json`'a eklenir,
+- hangi dosyaların buradan geldiği `.claude-ayarlar` listelerinde tutulur; betiği yeniden çalıştırmak
+  günceller, projenin kendi skill'lerine/ajanlarına dokunmaz. Kopyaları projeye commit et.
 
-```json
-{
-  "extraKnownMarketplaces": {
-    "claude-ayarlar": { "source": { "source": "github", "repo": "benfeyyazkarakaya/claude-ayarlar" } }
-  },
-  "enabledPlugins": { "cekirdek@claude-ayarlar": true }
-}
-```
+**Neden eklenti değil de kopya?** Claude bulut oturumları, repo ayarında (`enabledPlugins`) açılan
+eklentileri kendiliğinden kurmuyor; eklentiyle kurulan bir projede bulutta skill'ler hiç yüklenmez.
+Kaynak yine burasıdır: bir skill'i burada güncelle, sonra betiği projede yeniden çalıştır.
 
-- `--antigravity`: Antigravity Claude eklentilerini okumaz; skill'ler projenin `.agents/skills/` klasörüne
-  kopyalanır. Kaynak burasıdır: bir skill'i burada güncelle, sonra betiği projede yeniden çalıştır.
+Diğer seçenekler:
 - `--claude-md`: projede CLAUDE.md yoksa `CLAUDE-sablon.md`'den başlatır (Karpathy ilkeleri,
   Opus danışman düzeni, graphify).
-- Yerel Claude Code'da elle: `/plugin marketplace add benfeyyazkarakaya/claude-ayarlar`, sonra
-  `/plugin install cekirdek@claude-ayarlar`.
+- `--eklenti`: yalnızca yerel Claude Code kullanan bir proje için kopya yerine `settings.json`'a pazarı
+  ve eklentileri ekler. Kopyayla birlikte kullanma (skill'ler iki kez görünür).
+- Bilgisayarındaki **tüm** projeler için yerel Claude Code'da bir kez:
+  `/plugin marketplace add benfeyyazkarakaya/claude-ayarlar`, sonra `/plugin install cekirdek@claude-ayarlar`
+  (kopyalı projelerde aynı skill'ler iki kez görünür; zararsız ama gerekmez).
 
 ## Notlar
 - **caveman** hook'suz alındı: kendiliğinden açılmaz, `/caveman` ile açılır, "normal mode" ile kapanır.
