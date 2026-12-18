@@ -74,6 +74,8 @@ Betik projenin `.claude/settings.json` dosyasına şunu ekler (elle de yazılabi
 | [smixs/visual-skills](https://github.com/smixs/visual-skills) | CC-BY-4.0 (Serge Shima) | medya | `ai-video-director` (özgün adı `video`; çakışmayı önlemek için yeniden adlandırıldı) |
 | [kar2phi/video-lens](https://github.com/kar2phi/video-lens) | MIT | medya | `video-lens` |
 
+`kaynaklar-kilit.json`: skill'lerin alındığı repo ve commit kaydı (faze'deki `skills-lock.json`; `npx skills` artık bu düzeni yönetmez, güncelleme elle yapılır).
+
 ## Skill ekleme rehberi
 Yeni bir skill'i ait olduğu eklentinin `skills/` klasörüne koy ve yukarıdaki tabloya kaynağını yaz.
 Bir projeye özgü skill'ler (o projenin koduna bağlı olanlar) o projenin `.claude/skills/` klasöründe kalır.
