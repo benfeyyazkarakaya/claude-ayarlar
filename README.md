@@ -28,6 +28,17 @@ Varsayılan mod (**kopya**) her yerde çalışır — Claude bulut oturumu, yere
 eklentileri kendiliğinden kurmuyor; eklentiyle kurulan bir projede bulutta skill'ler hiç yüklenmez.
 Kaynak yine burasıdır: bir skill'i burada güncelle, sonra betiği projede yeniden çalıştır.
 
+**Bulutta yeni projeler için otomatik (Default ortam):** Claude bulut ortamının *Default* ortamında şu açılış
+betiği var; her yeni oturum başlarken `cekirdek` kullanıcı düzeyinde kurulur ve repo ayarı gerekmez
+(skill/ajan adları `cekirdek:` önekli görünür). Kopyası alınmış projelerde (ör. faze) kendi ortamları kullanılır.
+
+```bash
+if command -v claude >/dev/null 2>&1; then
+  claude plugin marketplace add benfeyyazkarakaya/claude-ayarlar || true
+  claude plugin install cekirdek@claude-ayarlar || true
+fi
+```
+
 Diğer seçenekler:
 - `--claude-md`: projede CLAUDE.md yoksa `CLAUDE-sablon.md`'den başlatır (Karpathy ilkeleri,
   Opus danışman düzeni, graphify).
