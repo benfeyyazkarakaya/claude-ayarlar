@@ -8,8 +8,7 @@
       "sourceType": "github"
     },
     "ai-seo": {
-      "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb",
-      "computedHash": "b7cd56c59ce45f60744c43bba24650188f1a885e4098a029f9c9be4cc6f8beb7",
+      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
       "skillPath": "skills/ai-seo/SKILL.md",
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
@@ -52,8 +51,7 @@
       "sourceType": "github"
     },
     "brainstorming": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "a7424777b7f81e3eb9b4556d29fe233553736d8255780d3e1feea190fef61fef",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "installMode": "copy",
       "skillPath": "skills/brainstorming/SKILL.md",
       "source": "obra/superpowers",
@@ -112,8 +110,7 @@
       "sourceType": "github"
     },
     "diagnosing-superpowers": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "44d0295c3d59d6418f80c96e40d8e7b7ece99513ab6e63e5d04b1cf87cc5bbab",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "installMode": "copy",
       "skillPath": "skills/diagnosing-superpowers/SKILL.md",
       "source": "obra/superpowers",
@@ -128,8 +125,7 @@
       "sourceType": "github"
     },
     "dubbing": {
-      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
-      "computedHash": "02199ec6cbcb7387988149082c8a4412a0cf66f8feb85e26c77771cb487df798",
+      "commit": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
       "skillPath": "dubbing/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github"
@@ -142,8 +138,7 @@
       "sourceType": "github"
     },
     "executing-plans": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "58b364f6e3f64602c7cfd0b34ceaad9de95d41fe7e4b46b274843ba19fc01ccc",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "installMode": "copy",
       "skillPath": "skills/executing-plans/SKILL.md",
       "source": "obra/superpowers",
@@ -172,15 +167,13 @@
       "sourceType": "github"
     },
     "find-skills": {
-      "commit": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
-      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "commit": "97dc068369c333513f644050f39315cb745d73d4",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
       "sourceType": "github"
     },
     "finishing-a-development-branch": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "7e24d821d45b8f10773edd9f1a4be2fac90eedae4f8fc8e70e34e27e44d3f3c0",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "installMode": "copy",
       "skillPath": "skills/finishing-a-development-branch/SKILL.md",
       "source": "obra/superpowers",
@@ -195,8 +188,7 @@
       "sourceType": "github"
     },
     "gemini-api-dev": {
-      "commit": "a57b3f3be71379f7f64743a8b3a8a2ff69dfa204",
-      "computedHash": "56413de38edbc09e5fd1306f02beae497391adf2216c0ce4743756c180062a02",
+      "commit": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
       "skillPath": "skills/gemini-api-dev/SKILL.md",
       "source": "google-gemini/gemini-skills",
       "sourceType": "github"
@@ -242,8 +234,7 @@
       "sourceType": "github"
     },
     "last30days": {
-      "commit": "25debda4f47f1ed9b5e8d65858a7fe7322492413",
-      "computedHash": "1d9dbf9dd20abd986af37790b527a4cb1d32fe6985686a24cd7156731e8442fe",
+      "commit": "38a6cfb52081aa77c3bf9264cc254bc959d3903a",
       "installMode": "copy",
       "skillPath": "skills/last30days/SKILL.md",
       "source": "mvanhorn/last30days-skill",
@@ -257,8 +248,7 @@
       "sourceType": "github"
     },
     "music": {
-      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
-      "computedHash": "526c5156d1c711c459c6ad8688a8bee245a6605545a59c0c46decc948337a701",
+      "commit": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
       "skillPath": "music/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github"
@@ -316,106 +306,91 @@
       "sourceType": "github"
     },
     "remotion-best-practices": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "f4dfae9c1b7d3ae4af86983b706fbbeb539e9b771927d86daf0541d55186135e",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-best-practices/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-captions": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "a688cbf375a867987906cf3c93383bd1a40e500573a8dc7fc8a219527418260e",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-captions/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-create": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "5745b817779398925339164e8ad8094087efbaa1f04045c9ac02940fe52e9d16",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-create/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-docs": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "b0bce2d12e00baeab4696619b0f5b48205e4f138518cae2147cb8a384150dede",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-docs/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-elements": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "eef54a221734993ba73dd409e11e3d75fd331fc734bcb42b31d76c49d62c3578",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-elements/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-interactivity": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "b8a2ae109c87db04a4d1f4715c4b233f4cdceb7ed542dd32841a9fa904abde61",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-interactivity/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-license": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "f0f0c783fadc60e240cd5dc8ef9c02c1a448e6b84d49831b709d1cb991e14f6f",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-license/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-maps": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "08483bbaa46c7f025993f9b518e80c43fcbfd0f4f907422c6b64123e14cf9828",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-maps/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-markup": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "7a2c2fae9a8ede7c5d0bc8bc7ebd52190e7ccfb4e1e3c3e2a053abddb05e788e",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-markup/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-multimedia": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "6f404ff1f5c8fb4bfc760cfa4a2961c472da696d7e8181c17251c024acf27445",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-multimedia/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-render": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "5b2b927c920d6f9574d16ffce53a1d0df85b8882ac8486974ceb4e055cae5620",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-render/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-saas": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "e3336c120d2321cdd83399eaad689547f416ae8b4a7327c16933e2854b2be660",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-saas/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-studio": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "c68f2b9423f58a691bcf1d9f5bdb7d1c8d5a44ee1d85777321d0dfb00877d1c1",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-studio/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "remotion-upgrade": {
-      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
-      "computedHash": "dc38202809c809b3482ee3e236e887e9d1b75224f8c3d4753387421191a27cfd",
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "skillPath": "skills/remotion-upgrade/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
     "requesting-code-review": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "32bcc25e8c3315d0150f646ee0067c9d4bfbc7719c34012db9c202e17cce8a14",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "installMode": "copy",
       "skillPath": "skills/requesting-code-review/SKILL.md",
       "source": "obra/superpowers",
@@ -458,15 +433,13 @@
       "sourceType": "github"
     },
     "speech-to-text": {
-      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
-      "computedHash": "d29cb5c7e89ea89a33e32cc1653552342cabf092b60b84dc58a42d05cba5da2f",
+      "commit": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
       "skillPath": "speech-to-text/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github"
     },
     "subagent-driven-development": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "da0ad5e635b6ff70c2b6dbf25e51ae6ca1cad6beebfc61a791195675468c492e",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "installMode": "copy",
       "skillPath": "skills/subagent-driven-development/SKILL.md",
       "source": "obra/superpowers",
@@ -480,8 +453,7 @@
       "sourceType": "github"
     },
     "systematic-debugging": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "79ff0583175346e39431b0dc713b223edd1bd7a7ea2b6c8b78b2fb9a3fed6782",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "installMode": "copy",
       "skillPath": "skills/systematic-debugging/SKILL.md",
       "source": "obra/superpowers",
@@ -519,16 +491,14 @@
       "sourceType": "github"
     },
     "using-git-worktrees": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "b69324cb5e5ba5b846fc2ae2811616008dc6f19858245100e472713190d4c9e4",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "installMode": "copy",
       "skillPath": "skills/using-git-worktrees/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "using-superpowers": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "6a9104fac7e16c3cec2bc118943aefd331cac35b4cfabd427cea4dc16337c6a5",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "installMode": "copy",
       "skillPath": "skills/using-superpowers/SKILL.md",
       "source": "obra/superpowers",
@@ -572,8 +542,7 @@
       "sourceType": "github"
     },
     "voice-changer": {
-      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
-      "computedHash": "c7dbca7fbc40c9216f0065d2d4aaa015e297280922dec2a6659a3ffd4d3b416c",
+      "commit": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
       "skillPath": "voice-changer/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github"
@@ -593,16 +562,14 @@
       "sourceType": "github"
     },
     "writing-plans": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "ef082ddb5354d736059397133b3682e8a0c85c57906affe47c9da354cbb7c91e",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "installMode": "copy",
       "skillPath": "skills/writing-plans/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "writing-skills": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "50d87a4c2c6a9d60156ccfdbe844e0a11678968157e494a8a8c02377c273483a",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "installMode": "copy",
       "skillPath": "skills/writing-skills/SKILL.md",
       "source": "obra/superpowers",

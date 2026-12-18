@@ -43,7 +43,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 from urllib.parse import unquote, urlparse
 
-from . import brightdata, log, treg
+from . import brightdata, env, log, treg
 from .relevance import token_overlap_relevance
 
 
@@ -135,14 +135,30 @@ def treg_supports_domain(domain: str) -> bool:
     return host.removeprefix("www.") == TREG_HOST
 
 
+def treg_capable(config: Optional[Dict[str, Any]]) -> bool:
+    """A treg key and the amazon.com storefront (consent not checked)."""
+    cfg = config or {}
+    return treg.is_available(cfg) and treg_supports_domain(configured_domain(cfg))
+
+
+def treg_consented(config: Optional[Dict[str, Any]]) -> bool:
+    """The user agreed to Amazon on treg: disclosure accepted, or amazon in
+    INCLUDE_SOURCES (the v4.10.0 durable opt-in)."""
+    cfg = config or {}
+    return treg.is_accepted(cfg) or "amazon" in env.include_sources(cfg)
+
+
 def backend(config: Optional[Dict[str, Any]]) -> Optional[str]:
     """Which backend would serve Amazon: "brightdata", "treg", or None.
 
-    Network-free, so diagnose and doctor can call it. Opt-in is not checked
-    here; the source gate adds that.
+    Network-free, so diagnose and doctor can call it. treg serves only with
+    consent to spend its balance on Amazon: the treg disclosure accepted, or
+    amazon in INCLUDE_SOURCES. Otherwise ``--diagnose`` reports no treg
+    backend, so the host never asks for a paid Amazon run on it. The per-run
+    request (--search amazon) is still checked by the source gate.
     """
     cfg = config or {}
-    if treg.is_available(cfg) and treg_supports_domain(configured_domain(cfg)):
+    if treg_capable(cfg) and treg_consented(cfg):
         return TREG
     if brightdata.is_available(cfg):
         return BRIGHTDATA
@@ -426,7 +442,7 @@ def _slug_name(url: Any) -> str:
 def treg_search_record(row: Dict[str, Any]) -> Dict[str, Any]:
     """One treg search row in the Bright Data search-record keys.
 
-    treg's ``reviews`` is the rating count. It has no brand, badge,
+    ``reviews`` is the rating count. ``treg._products`` passes no brand, badge,
     bought-past-month or rank field, so those stay absent.
     """
     price, currency = _treg_price(row.get("price"))
@@ -610,6 +626,36 @@ def infer_brand(products: Sequence[Dict[str, Any]], keyword: str) -> str:
     return next(iter(candidates.values())) if len(candidates) == 1 else ""
 
 
+def _name_led_brand(products: Sequence[Dict[str, Any]], keyword_tokens: set) -> str:
+    """Find the brand in full listing titles when no record carries one.
+
+    treg rows with a full title ("Ninja Crispi Glass Air Fryer, ...") have no
+    ``brand`` field, which would leave a brand topic unguarded and its review
+    pulls on the most-rated rivals. A brand leads its own titles and appears
+    nowhere else, while a category word ("kids" in "Bentgo Kids Lunch Box")
+    turns up mid-title too, so only a keyword word that starts some brandless
+    title and sits in no title's middle counts. Exactly one may qualify.
+
+    The result is weaker evidence than a record's own brand field ("Kids
+    Lunch Box" leads its title too), so callers use it to order review
+    targets, never to filter them.
+    """
+    found: Dict[str, str] = {}
+    blocked: set = set()
+    for product in products:
+        name = str(product.get("name") or "").strip()
+        tokens = re.findall(r"[a-z0-9]+", name.lower())
+        if not tokens:
+            continue
+        blocked.update(tokens[1:])
+        lead = tokens[0]
+        if (not str(product.get("brand") or "").strip() and lead in keyword_tokens
+                and len(lead) > 2 and lead not in _MODEL_FILLER):
+            found.setdefault(lead, name.split()[0])
+    names = [word for lead, word in found.items() if lead not in blocked]
+    return names[0] if len(names) == 1 else ""
+
+
 def select_enrichment_targets(
     products: Sequence[Dict[str, Any]],
     *,
@@ -650,7 +696,23 @@ def select_enrichment_targets(
                 and str(p.get("name") or "").strip().lower().startswith(wanted))
         ]
         if matched:
-            pool = matched
+            # Rival listings define the category words. Resellers that
+            # carry the brand's own products ("Amazon Renewed Ninja
+            # CREAMi") repeat its model words, so they do not count.
+            others = [
+                p for p in pool
+                if not any(p is m for m in matched)
+                and wanted not in str(p.get("name") or "").lower()
+            ]
+            pool = _rank_by_model_tokens(matched, keyword, wanted, others)
+    else:
+        keyword_tokens = set(re.findall(r"[a-z0-9]+", (keyword or "").lower()))
+        lead = _name_led_brand(pool, keyword_tokens).lower()
+        if lead:
+            # Full-title rows with no brand field ("Ninja Crispi Glass Air
+            # Fryer"): order by the model, keep every listing eligible.
+            others = [p for p in pool if lead not in str(p.get("name") or "").lower()]
+            pool = _rank_by_model_tokens(pool, keyword, lead, others)
 
     deduped: List[Dict[str, Any]] = []
     seen_names: set[str] = set()
@@ -662,6 +724,78 @@ def select_enrichment_targets(
             seen_names.add(key)
         deduped.append(product)
     return deduped[:limit]
+
+
+_MODEL_TOKEN_RE = re.compile(r"[a-z0-9]+(?:\.[a-z0-9]+)*")
+# Words that say what the reader wants, not which product.
+_MODEL_FILLER = frozenset({
+    "a", "an", "and", "the", "for", "with", "of", "to", "in", "on", "vs",
+    "versus", "or", "is", "it", "its", "worth", "best", "top", "new", "review",
+    "reviews", "problem", "problems", "issue", "issues", "buy", "buying",
+    "right", "now", "under", "over", "price", "deal", "deals",
+})
+# A listing with fewer ratings than this has too few reviews to be worth a
+# pull while a better-reviewed listing also names the model.
+_MODEL_MIN_RATINGS = 10
+
+
+def _model_tokens(text: str) -> List[str]:
+    return _MODEL_TOKEN_RE.findall((text or "").lower())
+
+
+def _rank_by_model_tokens(
+    pool: List[Dict[str, Any]],
+    keyword: str,
+    brand: str,
+    others: Sequence[Dict[str, Any]] = (),
+) -> List[Dict[str, Any]]:
+    """Put the brand listings that name the keyword's model first, stably.
+
+    A brand topic that also names a model ("Sonos Arc Ultra soundbar") must
+    spend its review pulls on that model, not on the brand's most-rated
+    listings (Beam, Era 300). Only a brand topic reaches here, so category
+    keywords keep their rating-count order.
+
+    Listing names are often slug-derived and drop words (the Arc Ultra is
+    listed as "Sonos Ultra Soundbar Dolby Control"), so matching is per
+    token, with later keyword tokens weighted higher: a model name runs from
+    the line to the variant ("Arc" then "Ultra"). Category words ("soundbar")
+    are recognised by appearing in most of the *other* brands' listings in
+    the same search, and do not count. Well-rated matches come before thinly
+    rated ones; ties keep the incoming rating-count order.
+    """
+    brand_tokens = set(_model_tokens(brand))
+    wanted = [
+        token for token in dict.fromkeys(_model_tokens(keyword))
+        if token not in brand_tokens and token not in _MODEL_FILLER
+    ]
+    other_names = [set(_model_tokens(str(p.get("name") or ""))) for p in others]
+    if other_names:
+        wanted = [
+            token for token in wanted
+            if sum(token in names for names in other_names) * 2 < len(other_names)
+        ]
+    if not wanted or len(pool) < 2:
+        return pool
+    weight = {token: index + 1 for index, token in enumerate(wanted)}
+
+    def score(product: Dict[str, Any]) -> int:
+        names = set(_model_tokens(str(product.get("name") or "")))
+        return sum(w for token, w in weight.items() if token in names)
+
+    def rated(product: Dict[str, Any]) -> bool:
+        return int(product.get("num_ratings") or 0) >= _MODEL_MIN_RATINGS
+
+    scores = [score(p) for p in pool]
+    best = max((s for p, s in zip(pool, scores) if rated(p)), default=0)
+    # Reorder only when a well-rated listing names more of the model than
+    # the current leader. Otherwise slug-truncated names ("Ninja CREAMi Ice
+    # Cream Maker" vs "Ninja NC301 ...") would trade the brand's best-known
+    # listing for whichever accessory happens to repeat a keyword word.
+    if best <= scores[0]:
+        return pool
+    order = sorted(range(len(pool)), key=lambda i: (not rated(pool[i]), -scores[i]))
+    return [pool[i] for i in order]
 
 
 # ------------------------------------------------------------ enrichment
