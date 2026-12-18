@@ -1,0 +1,26 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-ayarlar",
+  "description": "Projeler arası ortak Claude Code skill'leri, alt ajanlar ve kurallar.",
+  "owner": { "name": "benfeyyazkarakaya" },
+  "plugins": [
+    {
+      "name": "cekirdek",
+      "source": "./plugins/cekirdek",
+      "description": "Her projede açık: çalışma düzeni (superpowers), Karpathy kuralları, caveman, tasarım, graphify, Opus danışman + alt ajanlar.",
+      "category": "workflow"
+    },
+    {
+      "name": "icerik",
+      "source": "./plugins/icerik",
+      "description": "Pazarlama, sosyal medya ve YouTube içerik zanaatı.",
+      "category": "marketing"
+    },
+    {
+      "name": "medya",
+      "source": "./plugins/medya",
+      "description": "Remotion, ElevenLabs, ffmpeg, ses tasarımı, motion design ve AI video yönetmenliği.",
+      "category": "media"
+    }
+  ]
+}
